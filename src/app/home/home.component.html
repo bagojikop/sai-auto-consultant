@@ -54,6 +54,7 @@
 
     <div class="hero-visual">
       <div class="hero-frame">
+        <span class="hero-rating">{{ t.hero.ratingNote }}</span>
         <img src="assets/hero-rto.jpg" [alt]="t.hero.imageAlt" decoding="async">
         <div class="hero-floating-card">
           <div class="hero-card-row"><span>🪪</span> Driving Licence</div>
@@ -201,6 +202,22 @@
   </div>
 </section>
 
+<section class="cta-strip">
+  <div class="container">
+    <div class="cta-box">
+      <div class="cta-copy">
+        <span class="cta-badge">{{ t.ctaBanner.badge }}</span>
+        <h2>{{ t.ctaBanner.title }}</h2>
+        <p>{{ t.ctaBanner.desc }}</p>
+      </div>
+      <div class="cta-btns">
+        <a class="btn btn-accent" [href]="'tel:' + phone1">📞 {{ t.ctaBanner.callBtn }}</a>
+        <a class="btn btn-wa" [href]="whatsappUrl" target="_blank" rel="noopener noreferrer">💬 {{ t.ctaBanner.waBtn }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="contact section" id="contact">
   <div class="container">
     <div class="section-head">
@@ -290,6 +307,7 @@
         </div>
       </div>
       <p>{{ t.footer.desc }}</p>
+      <p class="footer-tagline">✨ {{ t.footer.tagline }}</p>
     </div>
     <div class="footer-col">
       <h4>{{ t.footer.quickLinks }}</h4>

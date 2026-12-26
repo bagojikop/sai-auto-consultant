@@ -37,6 +37,7 @@ export interface SiteTranslation {
     ctaWa: string;
     hours: string;
     imageAlt: string;
+    ratingNote: string;
   };
   stats: Array<{ value: string; label: string; icon: string }>;
   about: {
@@ -73,6 +74,13 @@ export interface SiteTranslation {
     subtitle: string;
     items: Array<{ name: string; role: string; text: string; rating: number }>;
   };
+  ctaBanner: {
+    badge: string;
+    title: string;
+    desc: string;
+    callBtn: string;
+    waBtn: string;
+  };
   contactSection: {
     badge: string;
     title: string;
@@ -104,6 +112,7 @@ export interface SiteTranslation {
   };
   footer: {
     desc: string;
+    tagline: string;
     quickLinks: string;
     topServices: string;
     serviceLinks: string[];
@@ -147,37 +156,38 @@ export const TRANSLATIONS: Record<Lang, SiteTranslation> = {
       menuLabel: 'मेनू'
     },
     hero: {
-      badge: '✨ महाराष्ट्र शासन मान्यता प्राप्त सेवा केंद्र',
-      titleStart: 'सर्व RTO सेवा',
-      titleHighlight: 'एकाच ठिकाणी',
-      desc: 'ड्रायव्हिंग लायसन्स, वाहन नोंदणी (RC), परमिट, इन्शुरन्स, PUC आणि इतर सर्व RTO कामे अनुभवी टीमकडून वेळेत व खात्रीशीर पूर्ण करून मिळतील.',
-      pills: ['✅ 100% खात्रीशीर काम', '⚡ जलद प्रक्रिया', '📍 वखार भाग, सांगली'],
+      badge: '✨ सांगलीतील विश्वासार्ह व शासन मान्यताप्राप्त RTO सेवा केंद्र',
+      titleStart: 'तुमची सर्व RTO कामे',
+      titleHighlight: 'सोपी, जलद आणि खात्रीशीर',
+      desc: 'ड्रायव्हिंग लायसन्स, वाहन नोंदणी (RC), परमिट, इन्शुरन्स आणि PUC — सर्व कागदपत्रांची काळजी आम्ही आपुलकीने घेतो, जेणेकरून तुमचा प्रत्येक प्रवास निश्चिंत आणि सुखकर होईल.',
+      pills: ['🤝 आपुलकीचे मार्गदर्शन', '⚡ वेळेत पूर्ण काम', '📍 वखार भाग, सांगली'],
       ctaConsult: 'मोफत सल्ला घ्या',
       ctaCall: 'आत्ता कॉल करा',
       ctaWa: 'WhatsApp चॅट',
-      hours: 'सोम–शनि: ९:३० ते ७:००',
-      imageAlt: 'साई ऑटो कन्सल्टंट - सांगली RTO सेवा'
+      hours: 'सोम–शनि: सकाळी ९:३० ते सायं ७:००',
+      imageAlt: 'साई ऑटो कन्सल्टंट - सांगली RTO सेवा',
+      ratingNote: '⭐ ५०००+ आनंदी ग्राहक • १५+ वर्षांचा विश्वास'
     },
     stats: [
-      { value: '15+', label: 'वर्षांचा अनुभव', icon: '📅' },
-      { value: '5000+', label: 'समाधानी ग्राहक', icon: '😊' },
-      { value: '50+', label: 'RTO सेवा', icon: '📋' },
-      { value: '24/7', label: 'फोन व WhatsApp सपोर्ट', icon: '📞' }
+      { value: '15+', label: 'वर्षांचा विश्वास व अनुभव', icon: '📅' },
+      { value: '5000+', label: 'आनंदी व समाधानी ग्राहक', icon: '😊' },
+      { value: '50+', label: 'संपूर्ण RTO व PUC सेवा', icon: '📋' },
+      { value: '24/7', label: 'आपुलकीचा फोन व WhatsApp सपोर्ट', icon: '📞' }
     ],
     about: {
-      badge: 'आमच्याबद्दल',
-      title: 'सांगलीतील विश्वासार्ह RTO सेवा केंद्र',
+      badge: 'आमची ओळख',
+      title: 'आपुलकी, विश्वास आणि अचूक सेवेचे सांगलीतील केंद्र',
       p1Lead: 'साई ऑटो कन्सल्टंट',
-      p1Body: ' हे सांगली येथील विश्वासार्ह RTO एजंट सेवा केंद्र आहे. गेल्या अनेक वर्षांपासून आम्ही वाहन मालक, ड्रायव्हर आणि व्यावसायिक वाहन चालकांना सर्व प्रकारच्या RTO सेवा पुरवत आहोत.',
-      p2: 'आमची टीम अनुभवी असून सर्व कागदपत्रे, परमिट, लायसन्स आणि इन्शुरन्स संबंधित कामे खात्रीशीरपणे पूर्ण करते. ग्राहकांना योग्य मार्गदर्शन आणि वेळेत सेवा मिळावी यासाठी आम्ही कटिबद्ध आहोत.',
+      p1Body: ' हे केवळ RTO काम करणारे केंद्र नसून वाहन मालकांच्या विश्वासाचे स्थान आहे. गेल्या १५+ वर्षांपासून आम्ही सांगलीतील कुटुंबे, चालक आणि व्यावसायिक वाहन मालकांना सन्मानाने व प्रामाणिकपणे सेवा देत आहोत.',
+      p2: 'सरकारी कागदपत्रे, परमिट, ड्रायव्हिंग लायसन्स किंवा इन्शुरन्स — प्रत्येक काम आमची अनुभवी टीम सोप्या भाषेत समजावून सांगते आणि वेळेत पूर्ण करून देते.',
       points: [
-        'अनुभवी व प्रशिक्षित टीम',
-        'वेळेत व खात्रीशीर काम',
-        'योग्य किंमत व पारदर्शक सेवा',
-        'सर्व प्रकारच्या वाहनांची सेवा'
+        'अनुभवी व नम्र टीमचे मार्गदर्शन',
+        'वेळेत, अचूक व खात्रीशीर काम',
+        'पारदर्शक आणि योग्य शुल्क',
+        'दुचाकीपासून ते अवजड वाहनांपर्यंत सर्व सेवा'
       ],
       photoAlt: 'साई ऑटो कन्सल्टंट ऑफिस सल्लामसलत',
-      contactTitle: 'थेट संपर्क साधा',
+      contactTitle: 'प्रेमाने थेट संपर्क साधा',
       callNow: 'आत्ता कॉल करा',
       chatWa: 'WhatsApp वर बोला'
     },
@@ -187,11 +197,11 @@ export const TRANSLATIONS: Record<Lang, SiteTranslation> = {
     ],
     servicesSection: {
       badge: 'आमच्या सेवा',
-      title: 'सर्व वाहन व लायसन्स सेवा',
-      subtitle: 'RTO एजंट मार्फत ग्राहकांना खालील वाहन व ड्रायव्हिंग लायसन्स संबंधित सेवा पुरवता येतात.',
+      title: 'तुमच्या गरजेनुसार सर्व RTO व वाहन सेवा',
+      subtitle: 'तुमच्या वेळेची बचत हीच आमची जबाबदारी — सर्व आवश्यक कागदपत्रे व सेवा एकाच ठिकाणी.',
       countLabel: 'सेवा',
       askWa: 'WhatsApp वर विचारा',
-      inquire: 'चौकशी →'
+      inquire: 'चौकशी करा →'
     },
     serviceCategories: [
       {
@@ -257,7 +267,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslation> = {
       {
         id: 'other',
         formValue: 'Other',
-        title: 'इतर RTO सेवा',
+        title: 'इतर RTO व PUC सेवा',
         icon: '⚙️',
         image: 'assets/services/other.jpg',
         items: [
@@ -278,7 +288,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslation> = {
       {
         id: 'insurance',
         formValue: 'Insurance',
-        title: 'विमा व संबंधित सेवा',
+        title: 'विमा व सुरक्षा सेवा',
         icon: '🛡️',
         image: 'assets/services/insurance.jpg',
         items: [
@@ -310,82 +320,90 @@ export const TRANSLATIONS: Record<Lang, SiteTranslation> = {
       }
     ],
     whySection: {
-      badge: 'आमची वैशिष्ट्ये',
-      title: 'आम्हाला का निवडावे?',
-      subtitle: 'ग्राहकांच्या समाधानासाठी आम्ही सतत कार्यरत आहोत.',
+      badge: 'आमचे वेगळेपण',
+      title: 'ग्राहक आमचीच निवड का करतात?',
+      subtitle: 'प्रत्येक ग्राहकाचे काम स्वतःचे समजून पूर्ण करण्याची आमची कार्यपद्धती.',
       features: [
-        { icon: '⚡', title: 'जलद सेवा', desc: 'सर्व कामे कमीत कमी वेळेत पूर्ण करून दिली जातात.' },
-        { icon: '🔒', title: 'विश्वासार्ह', desc: 'सर्व कागदपत्रे व प्रक्रिया पारदर्शकपणे हाताळली जाते.' },
-        { icon: '💰', title: 'परवडणारे दर', desc: 'योग्य किंमतीत सर्वोत्तम सेवा देण्याचा आमचा प्रयत्न.' },
-        { icon: '🛡️', title: 'इन्शुरन्स सूट', desc: 'सर्व वाहनांचे इन्शुरन्स योग्य डिस्काउंटसह मिळते.' },
-        { icon: '💨', title: 'PUC सेंटर', desc: 'सर्व प्रकारच्या वाहनांचे PUC सर्टिफिकेट उपलब्ध.' },
-        { icon: '📞', title: '24/7 सपोर्ट', desc: 'कधीही फोनद्वारे मार्गदर्शन व सहाय्य उपलब्ध.' }
+        { icon: '⚡', title: 'वेळेची बचत व जलद काम', desc: 'RTO रांगेत वेळ न घालवता तुमचे काम अचूक आणि वेळेत पूर्ण होते.' },
+        { icon: '🔒', title: '१००% विश्वास आणि पारदर्शकता', desc: 'प्रत्येक कागदपत्र सुरक्षित हाताळले जाते आणि प्रत्येक टप्प्याची स्पष्ट माहिती दिली जाते.' },
+        { icon: '💰', title: 'योग्य व परवडणारे दर', desc: 'कोणत्याही लपविलेल्या खर्चाशिवाय योग्य आणि प्रामाणिक दरात सेवा.' },
+        { icon: '🛡️', title: 'इन्शुरन्सवर खास सवलत', desc: 'तुमच्या वाहनासाठी योग्य विमा योजना आणि आकर्षक नूतनीकरण सूट.' },
+        { icon: '💨', title: 'अधिकृत PUC सेंटर', desc: 'सर्व प्रकारच्या दुचाकी, चारचाकी व व्यावसायिक वाहनांसाठी झटपट PUC प्रमाणपत्र.' },
+        { icon: '📞', title: 'आपुलकीचा २४/७ आधार', desc: 'काहीही शंका असल्यास एका फोन किंवा WhatsApp मेसेजवर तात्काळ मार्गदर्शन.' }
       ]
     },
     testimonialsSection: {
-      badge: 'ग्राहक अनुभव',
-      title: 'ग्राहक अभिप्राय',
-      subtitle: 'आमच्या सेवेबद्दल सांगलीतील समाधानी ग्राहक काय म्हणतात.',
+      badge: 'ग्राहकांचे प्रेम',
+      title: 'समाधानी ग्राहकांचे गोड अनुभव',
+      subtitle: 'सांगलीतील वाहन मालक व चालकांचा आमच्यावर असलेला विश्वास हीच आमची खरी कमाई आहे.',
       items: [
         {
           name: 'राजेश पाटील',
-          role: 'व्यावसायिक वाहन मालक',
-          text: 'साई ऑटो कन्सल्टंट यांच्याकडून मला नॅशनल परमिट आणि फिटनेस सर्टिफिकेट मिळवण्यास खूप मदत झाली. काम वेळेत आणि योग्य किंमतीत झाले.',
+          role: 'व्यावसायिक वाहन मालक, सांगली',
+          text: 'साई ऑटो कन्सल्टंट यांच्याकडून मला नॅशनल परमिट आणि फिटनेस सर्टिफिकेट खूप सहज मिळाले. दिलीपजी व टीमचे बोलणे खूप नम्र आणि काम वेळेत झाले.',
           rating: 5
         },
         {
           name: 'सुनीता देशमुख',
-          role: 'खाजगी वाहन मालक',
-          text: 'माझ्या नवीन कारचे रजिस्ट्रेशन आणि इन्शुरन्स दोन्ही एकाच ठिकाणी झाले. खूप चांगली सेवा आणि प्रामाणिक सल्ला.',
+          role: 'खाजगी कार मालक, सांगली',
+          text: 'माझ्या नवीन कारचे रजिस्ट्रेशन आणि इन्शुरन्स दोन्ही एकाच ठिकाणी अगदी निश्चिंतपणे झाले. खूप आपुलकीची सेवा आणि प्रामाणिक सल्ला मिळाला.',
           rating: 5
         },
         {
           name: 'अमित जाधव',
           role: 'टॅक्सी चालक',
-          text: 'ड्रायव्हिंग लायसन्स रिन्यूअल आणि बॅजसाठी मी यांच्याकडे आलो. सर्व कागदपत्रे व्यवस्थित हाताळली. सर्वांना शिफारस करतो.',
+          text: 'ड्रायव्हिंग लायसन्स रिन्यूअल आणि बॅजसाठी मी यांच्याकडे आलो होतो. सर्व कागदपत्रे न थकता व्यवस्थित हाताळली. प्रत्येक वाहनचालकाला नक्की शिफारस करेन.',
           rating: 5
         }
       ]
     },
+    ctaBanner: {
+      badge: '💬 मोफत आणि गोड मार्गदर्शन',
+      title: 'RTO कागदपत्रांबाबत कोणतीही अडचण आहे का?',
+      desc: 'काळजी करू नका! फक्त एक कॉल किंवा WhatsApp मेसेज करा — कोणती कागदपत्रे लागतील याची संपूर्ण माहिती आम्ही तुम्हाला आनंदाने देऊ.',
+      callBtn: 'आत्ता कॉल करा',
+      waBtn: 'WhatsApp वर विचारा'
+    },
     contactSection: {
       badge: 'संपर्क साधा',
-      title: 'आम्हाला संपर्क करा',
-      subtitle: 'खालील फॉर्म भरा किंवा थेट कॉल / WhatsApp करा. आम्ही लवकरच संपर्क करू.',
-      infoTitle: 'संपर्क माहिती',
-      infoSub: 'सांगली येथील आमच्या ऑफिसला भेट द्या किंवा फोन करा.',
-      addressLabel: 'पत्ता',
+      title: 'चला, तुमचे काम सोपे करूया!',
+      subtitle: 'खालील फॉर्म भरा किंवा थेट कॉल / WhatsApp करा. आमची टीम तुम्हाला प्रेमाने मार्गदर्शन करेल.',
+      infoTitle: 'आमच्या कार्यालयाची माहिती',
+      infoSub: 'सांगली येथील आमच्या ऑफिसला अवश्य भेट द्या किंवा फोनवर बोला.',
+      addressLabel: 'कार्यालयाचा पत्ता',
       addressLine1: 'महालक्ष्मी चेंबर्स, गाळा नं. २, गुजरात हायस्कूल जवळ,',
       addressLine2: 'वखार भाग, सांगली – ४१६४१६',
-      mapLink: '🗺️ Google Maps वर पहा →',
-      phoneLabel: 'फोन',
-      emailLabel: 'ईमेल',
-      hoursLabel: 'वेळ',
+      mapLink: '🗺️ Google Maps वर दिशा पहा →',
+      phoneLabel: 'संपर्क क्रमांक',
+      emailLabel: 'ईमेल पत्ता',
+      hoursLabel: 'कामाची वेळ',
       hoursValue: 'सोमवार – शनिवार: सकाळी ९:३० ते सायं ७:००',
       formTitle: 'झटपट चौकशी फॉर्म',
-      formSub: 'माहिती भरा व थेट WhatsApp वर मेसेज पाठवा',
-      nameLabel: 'तुमचे नाव *',
-      namePlaceholder: 'नाव टाका',
+      formSub: 'तुमची माहिती भरा — थेट WhatsApp वर मेसेज पाठवून त्वरित मदत मिळवा',
+      nameLabel: 'तुमचे शुभ नाव *',
+      namePlaceholder: 'तुमचे पूर्ण नाव लिहा',
       phoneLabelInput: 'मोबाईल नंबर *',
       phonePlaceholder: '10 अंकी मोबाईल नंबर',
-      serviceLabel: 'सेवा निवडा',
-      serviceDefault: '-- निवडा --',
+      serviceLabel: 'कोणती सेवा हवी आहे?',
+      serviceDefault: '-- सेवा निवडा --',
       serviceOptions: [
         { value: 'Driving Licence', label: 'ड्रायव्हिंग लायसन्स' },
-        { value: 'Vehicle Registration', label: 'वाहन नोंदणी' },
-        { value: 'Permit', label: 'परमिट' },
-        { value: 'Insurance', label: 'इन्शुरन्स' },
+        { value: 'Vehicle Registration', label: 'वाहन नोंदणी (RC)' },
+        { value: 'Permit', label: 'परमिट सेवा' },
+        { value: 'Insurance', label: 'वाहन इन्शुरन्स' },
         { value: 'PUC', label: 'PUC सर्टिफिकेट' },
-        { value: 'Other', label: 'इतर' }
+        { value: 'Other', label: 'इतर RTO सेवा' }
       ],
-      messageLabel: 'संदेश',
-      messagePlaceholder: 'तुमची चौकशी लिहा...',
-      submitText: '💬 व्हाट्सअँपवर पाठवा',
-      submittedText: 'पाठवले... ✓',
-      formNote: '* फॉर्म सबमिट केल्यावर WhatsApp उघडेल.'
+      messageLabel: 'तुमचा संदेश',
+      messagePlaceholder: 'तुम्हाला कोणती माहिती हवी आहे ते येथे लिहा...',
+      submitText: '💬 WhatsApp वर पाठवा',
+      submittedText: 'पाठवले... ✓ लवकरच संपर्क करू!',
+      formNote: '* फॉर्म सबमिट केल्यावर थेट WhatsApp उघडेल आणि तुमची चौकशी आम्हाला मिळेल.'
     },
     footer: {
-      desc: 'सांगली येथील विश्वासार्ह RTO एजंट सेवा केंद्र. सर्व वाहन व ड्रायव्हिंग लायसन्स सेवा एकाच ठिकाणी.',
-      quickLinks: 'जलद लिंक्स',
+      desc: 'सांगली येथील विश्वासार्ह व आपुलकीचे RTO आणि PUC सेवा केंद्र. तुमची सर्व वाहन व लायसन्स कामे आता अगदी सहज एकाच छताखाली.',
+      tagline: 'तुमच्या सुरक्षित आणि निश्चिंत प्रवासासाठी सदैव तत्पर!',
+      quickLinks: 'जलद दुवे',
       topServices: 'प्रमुख सेवा',
       serviceLinks: ['ड्रायव्हिंग लायसन्स', 'वाहन नोंदणी (RC)', 'परमिट सेवा', 'इन्शुरन्स व PUC'],
       contactHeading: 'संपर्क',
@@ -394,10 +412,10 @@ export const TRANSLATIONS: Record<Lang, SiteTranslation> = {
     },
     floating: {
       waAria: 'WhatsApp वर संपर्क करा',
-      waTitle: 'WhatsApp वर चॅट करा',
-      waGreeting: 'नमस्कार, मला RTO सेवेबाबत माहिती हवी आहे.',
+      waTitle: 'WhatsApp वर प्रेमाने बोला',
+      waGreeting: 'नमस्कार, मला साई ऑटो कन्सल्टंटच्या RTO सेवेबाबत माहिती हवी आहे.',
       waServicePrefix: 'नमस्कार, मला "',
-      waServiceSuffix: '" बाबत माहिती हवी आहे.',
+      waServiceSuffix: '" बाबत सविस्तर माहिती हवी आहे.',
       topLabel: 'वर जा'
     },
     formWa: {
@@ -409,7 +427,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslation> = {
     }
   },
   en: {
-    pageTitle: 'Sai Auto Consultant | RTO Agent Services Sangli',
+    pageTitle: 'Sai Auto Consultant | Trusted RTO & PUC Services Sangli',
     brand: {
       name: 'Sai Auto Consultant',
       tag: 'RTO',
@@ -426,37 +444,38 @@ export const TRANSLATIONS: Record<Lang, SiteTranslation> = {
       menuLabel: 'Menu'
     },
     hero: {
-      badge: '✨ Maharashtra Govt. Approved Service Centre',
-      titleStart: 'All RTO Services',
-      titleHighlight: 'Under One Roof',
-      desc: 'Driving Licence, Vehicle Registration (RC), Permits, Vehicle Insurance, PUC and all other RTO documentation handled reliably and on time by our experienced team.',
-      pills: ['✅ 100% Reliable Service', '⚡ Fast Processing', '📍 Vakhar Bhag, Sangli'],
+      badge: '✨ Trusted & Govt. Approved RTO Service Centre in Sangli',
+      titleStart: 'Every RTO Service Made',
+      titleHighlight: 'Simple, Fast & Stress-Free',
+      desc: 'Driving Licence, Vehicle Registration (RC), Permits, Insurance, and PUC — we take care of every document with warmth, precision, and care so every journey begins with peace of mind.',
+      pills: ['🤝 Warm & Honest Guidance', '⚡ On-Time Delivery', '📍 Vakhar Bhag, Sangli'],
       ctaConsult: 'Get Free Consultation',
       ctaCall: 'Call Now',
       ctaWa: 'WhatsApp Chat',
       hours: 'Mon–Sat: 9:30 AM to 7:00 PM',
-      imageAlt: 'Sai Auto Consultant - Sangli RTO Services'
+      imageAlt: 'Sai Auto Consultant - Sangli RTO Services',
+      ratingNote: '⭐ 5000+ Happy Clients • 15+ Years of Trust'
     },
     stats: [
-      { value: '15+', label: 'Years Experience', icon: '📅' },
-      { value: '5000+', label: 'Happy Clients', icon: '😊' },
-      { value: '50+', label: 'RTO Services', icon: '📋' },
-      { value: '24/7', label: 'Phone & WhatsApp Support', icon: '📞' }
+      { value: '15+', label: 'Years of Trust & Care', icon: '📅' },
+      { value: '5000+', label: 'Happy Vehicle Owners', icon: '😊' },
+      { value: '50+', label: 'Complete RTO & PUC Services', icon: '📋' },
+      { value: '24/7', label: 'Friendly Phone & WhatsApp Support', icon: '📞' }
     ],
     about: {
-      badge: 'About Us',
-      title: 'Trusted RTO Service Centre in Sangli',
+      badge: 'Who We Are',
+      title: 'Where Warmth, Trust & Reliable RTO Service Meet',
       p1Lead: 'Sai Auto Consultant',
-      p1Body: ' is a trusted RTO agent and consultancy centre in Sangli. For over 15 years, we have been serving private vehicle owners, drivers, and commercial fleet operators with complete RTO solutions.',
-      p2: 'Our experienced team handles all paperwork, permits, driving licences, and insurance coordination with complete transparency and speed. We are committed to honest guidance and timely delivery.',
+      p1Body: ' is more than an RTO agency — we are your dependable partner on every road. For over 15 years in Sangli, we have served families, new drivers, and commercial fleet owners with genuine care and honesty.',
+      p2: 'Whether it is a new driving licence, vehicle transfer, permit renewal, or insurance, our team explains every step clearly and completes your paperwork smoothly and on time.',
       points: [
-        'Experienced & Trained Team',
-        'Timely & Reliable Work',
-        'Fair Pricing & Transparency',
-        'All Vehicle Categories Covered'
+        'Polite, Experienced & Helpful Team',
+        'Timely, Accurate & Guaranteed Work',
+        'Transparent & Fair Pricing',
+        'Complete Care for All Vehicle Types'
       ],
       photoAlt: 'Sai Auto Consultant Office Consultation',
-      contactTitle: 'Direct Contact',
+      contactTitle: 'Speak With Us Directly',
       callNow: 'Call Now',
       chatWa: 'Chat on WhatsApp'
     },
@@ -466,8 +485,8 @@ export const TRANSLATIONS: Record<Lang, SiteTranslation> = {
     ],
     servicesSection: {
       badge: 'Our Services',
-      title: 'Complete Vehicle & Licence Services',
-      subtitle: 'Comprehensive RTO, permit, insurance, and PUC services available through our experienced team.',
+      title: 'Complete Vehicle & Licence Care',
+      subtitle: 'Saving your valuable time is our promise — every RTO, permit, insurance, and PUC service under one friendly roof.',
       countLabel: 'Services',
       askWa: 'Ask on WhatsApp',
       inquire: 'Inquire →'
@@ -536,7 +555,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslation> = {
       {
         id: 'other',
         formValue: 'Other',
-        title: 'Other RTO Services',
+        title: 'Other RTO & PUC Services',
         icon: '⚙️',
         image: 'assets/services/other.jpg',
         items: [
@@ -557,7 +576,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslation> = {
       {
         id: 'insurance',
         formValue: 'Insurance',
-        title: 'Insurance & Related Services',
+        title: 'Insurance & Protection Services',
         icon: '🛡️',
         image: 'assets/services/insurance.jpg',
         items: [
@@ -589,81 +608,89 @@ export const TRANSLATIONS: Record<Lang, SiteTranslation> = {
       }
     ],
     whySection: {
-      badge: 'Our Strengths',
-      title: 'Why Choose Us?',
-      subtitle: 'Dedicated to fast, transparent, and customer-first RTO assistance.',
+      badge: 'Why Families & Drivers Love Us',
+      title: 'Why Choose Sai Auto Consultant?',
+      subtitle: 'We treat every client’s application with personal care, clarity, and speed.',
       features: [
-        { icon: '⚡', title: 'Fast Service', desc: 'All documentation and applications processed in minimal turnaround time.' },
-        { icon: '🔒', title: 'Trusted & Transparent', desc: 'Every document and RTO procedure is handled honestly and transparently.' },
-        { icon: '💰', title: 'Affordable Fees', desc: 'Best-in-class consultancy at fair and reasonable charges.' },
-        { icon: '🛡️', title: 'Insurance Discounts', desc: 'Get vehicle insurance policies with attractive renewal discounts.' },
-        { icon: '💨', title: 'PUC Centre', desc: 'Authorised PUC emission testing and certificates for all vehicles.' },
-        { icon: '📞', title: '24/7 Support', desc: 'Call or WhatsApp anytime for guidance and status updates.' }
+        { icon: '⚡', title: 'Fast & Hassle-Free', desc: 'Skip long queues — we process every form cleanly and finish your work on schedule.' },
+        { icon: '🔒', title: '100% Honest & Transparent', desc: 'Every document is kept safe and every step is shared clearly with no surprises.' },
+        { icon: '💰', title: 'Fair & Honest Pricing', desc: 'Clear, reasonable consultancy charges with zero hidden costs.' },
+        { icon: '🛡️', title: 'Insurance Savings', desc: 'Right coverage for your vehicle along with attractive renewal discounts.' },
+        { icon: '💨', title: 'Authorised PUC Centre', desc: 'Quick emission testing and certified PUC certificates for every vehicle class.' },
+        { icon: '📞', title: 'Always Here for You', desc: 'Friendly support by phone or WhatsApp whenever you have a question.' }
       ]
     },
     testimonialsSection: {
-      badge: 'Client Stories',
-      title: 'Customer Reviews',
-      subtitle: 'What our satisfied clients in Sangli say about our service.',
+      badge: 'Words of Appreciation',
+      title: 'What Our Happy Clients Say',
+      subtitle: 'The trust and goodwill of Sangli’s vehicle owners is our proudest reward.',
       items: [
         {
           name: 'Rajesh Patil',
-          role: 'Commercial Vehicle Owner',
-          text: 'Sai Auto Consultant helped me get my National Permit and fitness certificate smoothly. Work was completed on time and at a fair fee.',
+          role: 'Commercial Fleet Owner, Sangli',
+          text: 'Sai Auto Consultant made my National Permit and fitness certificate effortless. Dilipji and his team are very courteous and deliver right on time.',
           rating: 5
         },
         {
           name: 'Sunita Deshmukh',
-          role: 'Private Car Owner',
-          text: 'Both my new car registration and insurance were handled under one roof. Very polite service and honest guidance.',
+          role: 'Private Car Owner, Sangli',
+          text: 'Both my new car registration and insurance were completed smoothly under one roof. Warm service and truly honest guidance.',
           rating: 5
         },
         {
           name: 'Amit Jadhav',
           role: 'Taxi Driver',
-          text: 'I visited them for my driving licence renewal and badge work. Every paper was handled cleanly. Highly recommended to everyone.',
+          text: 'I came for my driving licence renewal and badge work. Every document was handled patiently and neatly. I warmly recommend them to everyone.',
           rating: 5
         }
       ]
     },
+    ctaBanner: {
+      badge: '💬 Friendly & Free Guidance',
+      title: 'Not Sure Which RTO Documents You Need?',
+      desc: 'No worries at all! Call us or send a quick WhatsApp message — we will gladly guide you step by step.',
+      callBtn: 'Call Us Now',
+      waBtn: 'Ask on WhatsApp'
+    },
     contactSection: {
       badge: 'Get in Touch',
-      title: 'Contact Us',
-      subtitle: 'Fill out the quick form below or call / WhatsApp us directly. We will get back to you promptly.',
-      infoTitle: 'Contact Information',
-      infoSub: 'Visit our Sangli office or reach out by phone anytime.',
-      addressLabel: 'Address',
+      title: 'Let’s Make Your RTO Work Effortless!',
+      subtitle: 'Send your inquiry below or call / WhatsApp us directly — our friendly team is ready to help.',
+      infoTitle: 'Visit or Reach Us',
+      infoSub: 'Drop by our Sangli office anytime during working hours or give us a call.',
+      addressLabel: 'Office Address',
       addressLine1: 'Mahalaxmi Chambers, Gala No. 2, Near Gujarat High School,',
       addressLine2: 'Vakhar Bhag, Sangli – 416416',
-      mapLink: '🗺️ View on Google Maps →',
-      phoneLabel: 'Phone',
-      emailLabel: 'Email',
+      mapLink: '🗺️ Get Directions on Google Maps →',
+      phoneLabel: 'Phone Numbers',
+      emailLabel: 'Email Address',
       hoursLabel: 'Working Hours',
       hoursValue: 'Monday – Saturday: 9:30 AM to 7:00 PM',
       formTitle: 'Quick Inquiry Form',
-      formSub: 'Fill in your details to send an instant WhatsApp message',
-      nameLabel: 'Your Name *',
+      formSub: 'Share your details and connect directly on WhatsApp in seconds',
+      nameLabel: 'Your Good Name *',
       namePlaceholder: 'Enter your full name',
       phoneLabelInput: 'Mobile Number *',
       phonePlaceholder: '10-digit mobile number',
-      serviceLabel: 'Select Service',
-      serviceDefault: '-- Select --',
+      serviceLabel: 'Which Service Do You Need?',
+      serviceDefault: '-- Choose a service --',
       serviceOptions: [
         { value: 'Driving Licence', label: 'Driving Licence' },
-        { value: 'Vehicle Registration', label: 'Vehicle Registration' },
-        { value: 'Permit', label: 'Permit' },
-        { value: 'Insurance', label: 'Insurance' },
+        { value: 'Vehicle Registration', label: 'Vehicle Registration (RC)' },
+        { value: 'Permit', label: 'Permit Services' },
+        { value: 'Insurance', label: 'Vehicle Insurance' },
         { value: 'PUC', label: 'PUC Certificate' },
-        { value: 'Other', label: 'Other' }
+        { value: 'Other', label: 'Other RTO Service' }
       ],
-      messageLabel: 'Message',
-      messagePlaceholder: 'Write your inquiry here...',
+      messageLabel: 'Your Message',
+      messagePlaceholder: 'Tell us how we can help you today...',
       submitText: '💬 Send on WhatsApp',
-      submittedText: 'Sent... ✓',
-      formNote: '* Submitting the form will open WhatsApp.'
+      submittedText: 'Sent... ✓ We will reach out soon!',
+      formNote: '* Submitting opens WhatsApp so your message reaches our team instantly.'
     },
     footer: {
-      desc: 'Trusted RTO Agent Service Centre in Sangli. Complete vehicle registration, driving licence, permit, insurance & PUC services under one roof.',
+      desc: 'Your warm, trustworthy RTO & PUC service centre in Sangli. Making every vehicle document and licence process effortless under one roof.',
+      tagline: 'Always here for your safe and worry-free journey!',
       quickLinks: 'Quick Links',
       topServices: 'Key Services',
       serviceLinks: ['Driving Licence', 'Vehicle Registration (RC)', 'Permit Services', 'Insurance & PUC'],
@@ -673,9 +700,9 @@ export const TRANSLATIONS: Record<Lang, SiteTranslation> = {
     },
     floating: {
       waAria: 'Contact on WhatsApp',
-      waTitle: 'Chat on WhatsApp',
-      waGreeting: 'Hello, I would like information regarding RTO services.',
-      waServicePrefix: 'Hello, I would like information about "',
+      waTitle: 'Chat with us on WhatsApp',
+      waGreeting: 'Hello, I would like friendly guidance regarding RTO services at Sai Auto Consultant.',
+      waServicePrefix: 'Hello, I would like details about "',
       waServiceSuffix: '".',
       topLabel: 'Back to top'
     },

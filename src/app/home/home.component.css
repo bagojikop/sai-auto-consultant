@@ -87,6 +87,12 @@
 .hero-contact .dot { opacity: 0.5; }
 
 .hero-frame { position: relative; border-radius: 22px; overflow: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4); border: 1px solid rgba(255, 255, 255, 0.18); }
+.hero-rating {
+  position: absolute; top: 14px; left: 14px; z-index: 2;
+  background: rgba(15, 23, 42, 0.82); color: #fde68a; backdrop-filter: blur(8px);
+  border: 1px solid rgba(251, 191, 36, 0.4); padding: 6px 14px; border-radius: 50px;
+  font-size: 0.78rem; font-weight: 700;
+}
 .hero-frame img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
 .hero-floating-card {
   position: absolute; left: 14px; right: 14px; bottom: 14px;
@@ -115,7 +121,11 @@
   margin-bottom: 10px; border: 1px solid #dbeafe;
 }
 .section-head { text-align: center; margin-bottom: 44px; }
-.section-head h2 { color: var(--primary-dark); margin-bottom: 10px; }
+.section-head h2 { color: var(--primary-dark); margin-bottom: 12px; }
+.section-head h2::after {
+  content: ''; display: block; width: 64px; height: 4px; margin: 12px auto 0;
+  border-radius: 4px; background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+}
 .section-head p { color: var(--gray); max-width: 620px; margin: 0 auto; }
 
 .about { background: var(--white); }
@@ -186,6 +196,19 @@
 .testi-author strong { display: block; font-size: 0.95rem; color: var(--dark); }
 .testi-author small { font-size: 0.82rem; color: var(--gray); }
 
+.cta-strip { background: var(--white); padding: 56px 0 10px; }
+.cta-box {
+  background: radial-gradient(circle at 90% 10%, rgba(245, 158, 11, 0.2), transparent 45%),
+              linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+  color: var(--white); border-radius: 24px; padding: 34px 36px;
+  display: flex; align-items: center; justify-content: space-between; gap: 28px;
+  box-shadow: var(--shadow-lg); border: 1px solid rgba(251, 191, 36, 0.25);
+}
+.cta-badge { display: inline-block; font-size: 0.8rem; font-weight: 700; color: #fde68a; margin-bottom: 8px; }
+.cta-copy h2 { color: var(--white); margin-bottom: 8px; font-size: clamp(1.3rem, 2.8vw, 1.85rem); }
+.cta-copy p { color: #dbeafe; max-width: 580px; }
+.cta-btns { display: flex; gap: 12px; flex-wrap: wrap; flex-shrink: 0; }
+
 .contact { background: var(--white); }
 .contact-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 34px; align-items: stretch; }
 .contact-info { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); color: var(--white); padding: 32px; border-radius: 22px; box-shadow: var(--shadow-lg); }
@@ -222,6 +245,7 @@
 .footer-logo strong { display: block; font-size: 1.15rem; color: #fbbf24; line-height: 1.2; }
 .footer-logo small { display: block; font-size: 0.76rem; color: #94a3b8; font-weight: 600; }
 .footer-col p { font-size: 0.9rem; line-height: 1.65; color: #94a3b8; }
+.footer-tagline { color: #fde68a !important; font-weight: 600; margin-top: 10px; font-size: 0.88rem !important; }
 .footer-col h4 { color: var(--white); margin-bottom: 16px; font-size: 1rem; }
 .footer-col ul { display: flex; flex-direction: column; gap: 10px; }
 .footer-col a { font-size: 0.9rem; color: #cbd5e1; transition: var(--transition); cursor: pointer; }
@@ -233,6 +257,11 @@
   border-radius: 50%; background: var(--whatsapp); color: var(--white);
   display: flex; align-items: center; justify-content: center;
   box-shadow: 0 8px 24px rgba(37, 211, 102, 0.42); z-index: 999; transition: var(--transition);
+  animation: waPulse 2.6s infinite;
+}
+@keyframes waPulse {
+  0%, 100% { box-shadow: 0 8px 24px rgba(37, 211, 102, 0.42), 0 0 0 0 rgba(37, 211, 102, 0.45); }
+  50% { box-shadow: 0 8px 24px rgba(37, 211, 102, 0.42), 0 0 0 10px rgba(37, 211, 102, 0); }
 }
 .whatsapp-float svg { width: 30px; height: 30px; fill: currentColor; }
 .whatsapp-float:hover { background: var(--whatsapp-dark); transform: translateY(-4px) scale(1.05); box-shadow: 0 12px 28px rgba(37, 211, 102, 0.52); }
@@ -254,7 +283,10 @@
   .hero-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 28px; }
   .hero-btns { flex-direction: column; }
   .hero-btns .btn { width: 100%; }
-  .about-points { grid-template-columns: 1fr; }
+  .about-points, .cta-box { grid-template-columns: 1fr; flex-direction: column; align-items: flex-start; }
+  .cta-box { padding: 26px 22px; }
+  .cta-btns { width: 100%; }
+  .cta-btns .btn { flex: 1; }
   .services-grid, .why-grid, .testi-grid { grid-template-columns: 1fr; }
   .section { padding: 56px 0; }
 }
