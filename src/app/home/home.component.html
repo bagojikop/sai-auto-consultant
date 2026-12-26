@@ -1,58 +1,60 @@
 <header class="header" [class.scrolled]="showScrollTop">
   <div class="container nav-wrap">
     <a class="logo" (click)="scrollTo('hero')">
-      <img class="logo-icon" src="assets/logo.svg" alt="साई ऑटो कन्सल्टंट लोगो">
+      <img class="logo-icon" src="assets/logo.svg" [alt]="t.brand.logoAlt">
       <span class="logo-text">
-        <strong>साई ऑटो कन्सल्टंट <span class="logo-tag">RTO</span></strong>
-        <small>&amp; पी.यु.सी. सेंटर • सांगली</small>
+        <strong>{{ t.brand.name }} <span class="logo-tag">{{ t.brand.tag }}</span></strong>
+        <small>{{ t.brand.sub }}</small>
       </span>
     </a>
 
     <nav class="nav" [class.open]="menuOpen">
-      <a (click)="scrollTo('hero')">मुख्यपृष्ठ</a>
-      <a (click)="scrollTo('about')">आमच्याबद्दल</a>
-      <a (click)="scrollTo('services')">सेवा</a>
-      <a (click)="scrollTo('why')">वैशिष्ट्ये</a>
-      <a (click)="scrollTo('testimonials')">अभिप्राय</a>
-      <a (click)="scrollTo('contact')">संपर्क</a>
+      <a (click)="scrollTo('hero')">{{ t.nav.home }}</a>
+      <a (click)="scrollTo('about')">{{ t.nav.about }}</a>
+      <a (click)="scrollTo('services')">{{ t.nav.services }}</a>
+      <a (click)="scrollTo('why')">{{ t.nav.why }}</a>
+      <a (click)="scrollTo('testimonials')">{{ t.nav.testimonials }}</a>
+      <a (click)="scrollTo('contact')">{{ t.nav.contact }}</a>
       <a class="nav-cta" [href]="'tel:' + phone1">📞 {{ phone1 }}</a>
     </nav>
 
-    <button class="hamburger" [class.active]="menuOpen" (click)="toggleMenu()" aria-label="मेनू">
-      <span></span><span></span><span></span>
-    </button>
+    <div class="header-controls">
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button type="button" [class.active]="lang === 'mr'" (click)="setLang('mr')">मराठी</button>
+        <button type="button" [class.active]="lang === 'en'" (click)="setLang('en')">EN</button>
+      </div>
+
+      <button class="hamburger" [class.active]="menuOpen" (click)="toggleMenu()" [attr.aria-label]="t.nav.menuLabel">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </div>
 </header>
 
 <section class="hero" id="hero">
   <div class="container hero-grid">
     <div class="hero-content">
-      <span class="badge">✨ महाराष्ट्र शासन मान्यता प्राप्त सेवा केंद्र</span>
-      <h1>सर्व RTO सेवा <span class="highlight">एकाच ठिकाणी</span></h1>
-      <p class="hero-desc">
-        ड्रायव्हिंग लायसन्स, वाहन नोंदणी (RC), परमिट, इन्शुरन्स, PUC आणि इतर सर्व RTO
-        कामे अनुभवी टीमकडून वेळेत व खात्रीशीर पूर्ण करून मिळतील.
-      </p>
+      <span class="badge">{{ t.hero.badge }}</span>
+      <h1>{{ t.hero.titleStart }} <span class="highlight">{{ t.hero.titleHighlight }}</span></h1>
+      <p class="hero-desc">{{ t.hero.desc }}</p>
       <div class="hero-pills">
-        <span>✅ 100% खात्रीशीर काम</span>
-        <span>⚡ जलद प्रक्रिया</span>
-        <span>📍 वखार भाग, सांगली</span>
+        <span *ngFor="let pill of t.hero.pills">{{ pill }}</span>
       </div>
       <div class="hero-btns">
-        <button class="btn btn-accent" (click)="scrollTo('contact')">मोफत सल्ला घ्या</button>
-        <a class="btn btn-glass" [href]="'tel:' + phone1">📞 आत्ता कॉल करा</a>
-        <a class="btn btn-wa" [href]="whatsappUrl" target="_blank" rel="noopener noreferrer">💬 WhatsApp चॅट</a>
+        <button class="btn btn-accent" (click)="scrollTo('contact')">{{ t.hero.ctaConsult }}</button>
+        <a class="btn btn-glass" [href]="'tel:' + phone1">📞 {{ t.hero.ctaCall }}</a>
+        <a class="btn btn-wa" [href]="whatsappUrl" target="_blank" rel="noopener noreferrer">💬 {{ t.hero.ctaWa }}</a>
       </div>
       <div class="hero-contact">
         <span>📧 {{ email }}</span>
         <span class="dot">•</span>
-        <span>🕒 सोम–शनि: ९:३० ते ७:००</span>
+        <span>🕒 {{ t.hero.hours }}</span>
       </div>
     </div>
 
     <div class="hero-visual">
       <div class="hero-frame">
-        <img src="assets/hero-rto.jpg" alt="साई ऑटो कन्सल्टंट - सांगली RTO सेवा" decoding="async">
+        <img src="assets/hero-rto.jpg" [alt]="t.hero.imageAlt" decoding="async">
         <div class="hero-floating-card">
           <div class="hero-card-row"><span>🪪</span> Driving Licence</div>
           <div class="hero-card-row"><span>🚗</span> Vehicle Registration</div>
@@ -67,7 +69,7 @@
 <section class="stats">
   <div class="container">
     <div class="stats-bar">
-      <div class="stat" *ngFor="let s of stats">
+      <div class="stat" *ngFor="let s of t.stats">
         <div class="stat-icon">{{ s.icon }}</div>
         <div>
           <div class="stat-value">{{ s.value }}</div>
@@ -81,34 +83,23 @@
 <section class="about section" id="about">
   <div class="container about-grid">
     <div class="about-text">
-      <span class="section-badge">आमच्याबद्दल</span>
-      <h2>सांगलीतील विश्वासार्ह RTO सेवा केंद्र</h2>
-      <p>
-        <strong>साई ऑटो कन्सल्टंट</strong> हे सांगली येथील विश्वासार्ह RTO एजंट
-        सेवा केंद्र आहे. गेल्या अनेक वर्षांपासून आम्ही वाहन मालक, ड्रायव्हर आणि
-        व्यावसायिक वाहन चालकांना सर्व प्रकारच्या RTO सेवा पुरवत आहोत.
-      </p>
-      <p>
-        आमची टीम अनुभवी असून सर्व कागदपत्रे, परमिट, लायसन्स आणि इन्शुरन्स
-        संबंधित कामे खात्रीशीरपणे पूर्ण करते. ग्राहकांना योग्य मार्गदर्शन आणि
-        वेळेत सेवा मिळावी यासाठी आम्ही कटिबद्ध आहोत.
-      </p>
+      <span class="section-badge">{{ t.about.badge }}</span>
+      <h2>{{ t.about.title }}</h2>
+      <p><strong>{{ t.about.p1Lead }}</strong>{{ t.about.p1Body }}</p>
+      <p>{{ t.about.p2 }}</p>
       <div class="about-points">
-        <div class="point"><span>✅</span> अनुभवी व प्रशिक्षित टीम</div>
-        <div class="point"><span>✅</span> वेळेत व खात्रीशीर काम</div>
-        <div class="point"><span>✅</span> योग्य किंमत व पारदर्शक सेवा</div>
-        <div class="point"><span>✅</span> सर्व प्रकारच्या वाहनांची सेवा</div>
+        <div class="point" *ngFor="let pt of t.about.points"><span>✅</span> {{ pt }}</div>
       </div>
     </div>
 
     <div class="about-side">
       <div class="about-photo">
-        <img src="assets/about-office.jpg" alt="साई ऑटो कन्सल्टंट ऑफिस सल्लामसलत" loading="lazy" decoding="async">
+        <img src="assets/about-office.jpg" [alt]="t.about.photoAlt" loading="lazy" decoding="async">
       </div>
       <div class="about-contact-card">
-        <h3>थेट संपर्क साधा</h3>
+        <h3>{{ t.about.contactTitle }}</h3>
         <ul class="contact-list">
-          <li *ngFor="let c of teamContacts">
+          <li *ngFor="let c of t.teamContacts">
             <span class="person">👤 {{ c.name }}</span>
             <a class="tel-pill" [href]="'tel:' + c.phone">📞 {{ c.phone }}</a>
           </li>
@@ -118,8 +109,8 @@
           </li>
         </ul>
         <div class="about-actions">
-          <a class="btn btn-accent full" [href]="'tel:' + phone1">📞 आत्ता कॉल करा</a>
-          <a class="btn btn-wa full" [href]="whatsappUrl" target="_blank" rel="noopener noreferrer">💬 WhatsApp वर बोला</a>
+          <a class="btn btn-accent full" [href]="'tel:' + phone1">📞 {{ t.about.callNow }}</a>
+          <a class="btn btn-wa full" [href]="whatsappUrl" target="_blank" rel="noopener noreferrer">💬 {{ t.about.chatWa }}</a>
         </div>
       </div>
     </div>
@@ -129,16 +120,16 @@
 <section class="services section" id="services">
   <div class="container">
     <div class="section-head">
-      <span class="section-badge">आमच्या सेवा</span>
-      <h2>सर्व वाहन व लायसन्स सेवा</h2>
-      <p>RTO एजंट मार्फत ग्राहकांना खालील वाहन व ड्रायव्हिंग लायसन्स संबंधित सेवा पुरवता येतात.</p>
+      <span class="section-badge">{{ t.servicesSection.badge }}</span>
+      <h2>{{ t.servicesSection.title }}</h2>
+      <p>{{ t.servicesSection.subtitle }}</p>
     </div>
 
     <div class="services-grid">
-      <div class="service-card" *ngFor="let cat of serviceCategories">
+      <div class="service-card" *ngFor="let cat of t.serviceCategories">
         <div class="service-media">
           <img [src]="cat.image" [alt]="cat.title" loading="lazy" decoding="async">
-          <span class="service-count">{{ cat.items.length }} सेवा</span>
+          <span class="service-count">{{ cat.items.length }} {{ t.servicesSection.countLabel }}</span>
         </div>
         <div class="service-body">
           <div class="service-head">
@@ -152,10 +143,10 @@
           </ul>
           <div class="service-actions">
             <a class="service-wa" [href]="getServiceWhatsAppUrl(cat.title)" target="_blank" rel="noopener noreferrer">
-              💬 WhatsApp वर विचारा
+              💬 {{ t.servicesSection.askWa }}
             </a>
             <button type="button" class="service-form-btn" (click)="inquireService(cat)">
-              चौकशी →
+              {{ t.servicesSection.inquire }}
             </button>
           </div>
         </div>
@@ -167,12 +158,12 @@
 <section class="why section" id="why">
   <div class="container">
     <div class="section-head">
-      <span class="section-badge">आमची वैशिष्ट्ये</span>
-      <h2>आम्हाला का निवडावे?</h2>
-      <p>ग्राहकांच्या समाधानासाठी आम्ही सतत कार्यरत आहोत.</p>
+      <span class="section-badge">{{ t.whySection.badge }}</span>
+      <h2>{{ t.whySection.title }}</h2>
+      <p>{{ t.whySection.subtitle }}</p>
     </div>
     <div class="why-grid">
-      <div class="why-card" *ngFor="let w of whyFeatures; let i = index">
+      <div class="why-card" *ngFor="let w of t.whySection.features; let i = index">
         <div class="why-top">
           <span class="why-icon">{{ w.icon }}</span>
           <span class="why-num">0{{ i + 1 }}</span>
@@ -187,22 +178,22 @@
 <section class="testimonials section" id="testimonials">
   <div class="container">
     <div class="section-head">
-      <span class="section-badge">ग्राहक अनुभव</span>
-      <h2>ग्राहक अभिप्राय</h2>
-      <p>आमच्या सेवेबद्दल सांगलीतील समाधानी ग्राहक काय म्हणतात.</p>
+      <span class="section-badge">{{ t.testimonialsSection.badge }}</span>
+      <h2>{{ t.testimonialsSection.title }}</h2>
+      <p>{{ t.testimonialsSection.subtitle }}</p>
     </div>
     <div class="testi-grid">
-      <div class="testi-card" *ngFor="let t of testimonials">
+      <div class="testi-card" *ngFor="let review of t.testimonialsSection.items">
         <div class="testi-top">
           <div class="stars"><span *ngFor="let r of [1,2,3,4,5]">★</span></div>
           <span class="quote-mark">“</span>
         </div>
-        <p class="testi-text">“{{ t.text }}”</p>
+        <p class="testi-text">“{{ review.text }}”</p>
         <div class="testi-author">
-          <div class="avatar">{{ t.name.charAt(0) }}</div>
+          <div class="avatar">{{ review.name.charAt(0) }}</div>
           <div>
-            <strong>{{ t.name }}</strong>
-            <small>{{ t.role }}</small>
+            <strong>{{ review.name }}</strong>
+            <small>{{ review.role }}</small>
           </div>
         </div>
       </div>
@@ -213,81 +204,76 @@
 <section class="contact section" id="contact">
   <div class="container">
     <div class="section-head">
-      <span class="section-badge">संपर्क साधा</span>
-      <h2>आम्हाला संपर्क करा</h2>
-      <p>खालील फॉर्म भरा किंवा थेट कॉल / WhatsApp करा. आम्ही लवकरच संपर्क करू.</p>
+      <span class="section-badge">{{ t.contactSection.badge }}</span>
+      <h2>{{ t.contactSection.title }}</h2>
+      <p>{{ t.contactSection.subtitle }}</p>
     </div>
 
     <div class="contact-grid">
       <div class="contact-info">
-        <h3>संपर्क माहिती</h3>
-        <p class="contact-sub">सांगली येथील आमच्या ऑफिसला भेट द्या किंवा फोन करा.</p>
+        <h3>{{ t.contactSection.infoTitle }}</h3>
+        <p class="contact-sub">{{ t.contactSection.infoSub }}</p>
         <div class="info-item">
           <span class="info-icon">📍</span>
           <div>
-            <strong>पत्ता</strong>
-            <p>महालक्ष्मी चेंबर्स, गाळा नं. २, गुजरात हायस्कूल जवळ,<br>वखार भाग, सांगली – ४१६४१६</p>
-            <a class="map-link" [href]="mapsUrl" target="_blank" rel="noopener noreferrer">🗺️ Google Maps वर पहा →</a>
+            <strong>{{ t.contactSection.addressLabel }}</strong>
+            <p>{{ t.contactSection.addressLine1 }}<br>{{ t.contactSection.addressLine2 }}</p>
+            <a class="map-link" [href]="mapsUrl" target="_blank" rel="noopener noreferrer">{{ t.contactSection.mapLink }}</a>
           </div>
         </div>
         <div class="info-item">
           <span class="info-icon">📞</span>
           <div>
-            <strong>फोन</strong>
+            <strong>{{ t.contactSection.phoneLabel }}</strong>
             <div class="phone-chips">
-              <a *ngFor="let c of teamContacts" [href]="'tel:' + c.phone">{{ c.phone }}</a>
+              <a *ngFor="let c of t.teamContacts" [href]="'tel:' + c.phone">{{ c.phone }}</a>
             </div>
           </div>
         </div>
         <div class="info-item">
           <span class="info-icon">✉️</span>
           <div>
-            <strong>ईमेल</strong>
+            <strong>{{ t.contactSection.emailLabel }}</strong>
             <p><a [href]="'mailto:' + email">{{ email }}</a></p>
           </div>
         </div>
         <div class="info-item">
           <span class="info-icon">🕒</span>
           <div>
-            <strong>वेळ</strong>
-            <p>सोमवार – शनिवार: सकाळी ९:३० ते सायं ७:००</p>
+            <strong>{{ t.contactSection.hoursLabel }}</strong>
+            <p>{{ t.contactSection.hoursValue }}</p>
           </div>
         </div>
       </div>
 
       <form class="contact-form" (ngSubmit)="onSubmit()">
         <div class="form-head">
-          <h3>झटपट चौकशी फॉर्म</h3>
-          <p>माहिती भरा व थेट WhatsApp वर मेसेज पाठवा</p>
+          <h3>{{ t.contactSection.formTitle }}</h3>
+          <p>{{ t.contactSection.formSub }}</p>
         </div>
         <div class="form-group">
-          <label for="name">तुमचे नाव *</label>
-          <input id="name" type="text" [(ngModel)]="formData.name" name="name" required placeholder="नाव टाका">
+          <label for="name">{{ t.contactSection.nameLabel }}</label>
+          <input id="name" type="text" [(ngModel)]="formData.name" name="name" required [placeholder]="t.contactSection.namePlaceholder">
         </div>
         <div class="form-group">
-          <label for="phone">मोबाईल नंबर *</label>
-          <input id="phone" type="tel" [(ngModel)]="formData.phone" name="phone" required placeholder="10 अंकी मोबाईल नंबर">
+          <label for="phone">{{ t.contactSection.phoneLabelInput }}</label>
+          <input id="phone" type="tel" [(ngModel)]="formData.phone" name="phone" required [placeholder]="t.contactSection.phonePlaceholder">
         </div>
         <div class="form-group">
-          <label for="service">सेवा निवडा</label>
+          <label for="service">{{ t.contactSection.serviceLabel }}</label>
           <select id="service" [(ngModel)]="formData.service" name="service">
-            <option value="">-- निवडा --</option>
-            <option value="Driving Licence">ड्रायव्हिंग लायसन्स</option>
-            <option value="Vehicle Registration">वाहन नोंदणी</option>
-            <option value="Permit">परमिट</option>
-            <option value="Insurance">इन्शुरन्स</option>
-            <option value="PUC">PUC सर्टिफिकेट</option>
-            <option value="Other">इतर</option>
+            <option value="">{{ t.contactSection.serviceDefault }}</option>
+            <option *ngFor="let opt of t.contactSection.serviceOptions" [value]="opt.value">{{ opt.label }}</option>
           </select>
         </div>
         <div class="form-group">
-          <label for="message">संदेश</label>
-          <textarea id="message" rows="4" [(ngModel)]="formData.message" name="message" placeholder="तुमची चौकशी लिहा..."></textarea>
+          <label for="message">{{ t.contactSection.messageLabel }}</label>
+          <textarea id="message" rows="4" [(ngModel)]="formData.message" name="message" [placeholder]="t.contactSection.messagePlaceholder"></textarea>
         </div>
         <button type="submit" class="btn btn-wa full" [disabled]="formSubmitted">
-          {{ formSubmitted ? 'पाठवले... ✓' : '💬 व्हाट्सअँपवर पाठवा' }}
+          {{ formSubmitted ? t.contactSection.submittedText : t.contactSection.submitText }}
         </button>
-        <p class="form-note">* फॉर्म सबमिट केल्यावर WhatsApp उघडेल.</p>
+        <p class="form-note">{{ t.contactSection.formNote }}</p>
       </form>
     </div>
   </div>
@@ -297,44 +283,41 @@
   <div class="container footer-grid">
     <div class="footer-col">
       <div class="footer-logo">
-        <img class="footer-logo-icon" src="assets/logo.svg" alt="साई ऑटो कन्सल्टंट लोगो">
+        <img class="footer-logo-icon" src="assets/logo.svg" [alt]="t.brand.logoAlt">
         <div>
-          <strong>साई ऑटो कन्सल्टंट</strong>
-          <small>&amp; पी.यु.सी. सेंटर • सांगली</small>
+          <strong>{{ t.brand.name }}</strong>
+          <small>{{ t.brand.sub }}</small>
         </div>
       </div>
-      <p>सांगली येथील विश्वासार्ह RTO एजंट सेवा केंद्र. सर्व वाहन व ड्रायव्हिंग लायसन्स सेवा एकाच ठिकाणी.</p>
+      <p>{{ t.footer.desc }}</p>
     </div>
     <div class="footer-col">
-      <h4>जलद लिंक्स</h4>
+      <h4>{{ t.footer.quickLinks }}</h4>
       <ul>
-        <li><a (click)="scrollTo('hero')">मुख्यपृष्ठ</a></li>
-        <li><a (click)="scrollTo('about')">आमच्याबद्दल</a></li>
-        <li><a (click)="scrollTo('services')">सेवा</a></li>
-        <li><a (click)="scrollTo('testimonials')">अभिप्राय</a></li>
-        <li><a (click)="scrollTo('contact')">संपर्क</a></li>
+        <li><a (click)="scrollTo('hero')">{{ t.nav.home }}</a></li>
+        <li><a (click)="scrollTo('about')">{{ t.nav.about }}</a></li>
+        <li><a (click)="scrollTo('services')">{{ t.nav.services }}</a></li>
+        <li><a (click)="scrollTo('testimonials')">{{ t.nav.testimonials }}</a></li>
+        <li><a (click)="scrollTo('contact')">{{ t.nav.contact }}</a></li>
       </ul>
     </div>
     <div class="footer-col">
-      <h4>प्रमुख सेवा</h4>
+      <h4>{{ t.footer.topServices }}</h4>
       <ul>
-        <li><a (click)="scrollTo('services')">ड्रायव्हिंग लायसन्स</a></li>
-        <li><a (click)="scrollTo('services')">वाहन नोंदणी (RC)</a></li>
-        <li><a (click)="scrollTo('services')">परमिट सेवा</a></li>
-        <li><a (click)="scrollTo('services')">इन्शुरन्स व PUC</a></li>
+        <li *ngFor="let svc of t.footer.serviceLinks"><a (click)="scrollTo('services')">{{ svc }}</a></li>
       </ul>
     </div>
     <div class="footer-col">
-      <h4>संपर्क</h4>
+      <h4>{{ t.footer.contactHeading }}</h4>
       <ul>
         <li>📞 <a [href]="'tel:' + phone1">{{ phone1 }}</a></li>
         <li>✉️ <a [href]="'mailto:' + email">{{ email }}</a></li>
-        <li>📍 महालक्ष्मी चेंबर्स, वखार भाग, सांगली</li>
+        <li>📍 {{ t.footer.shortAddress }}</li>
       </ul>
     </div>
   </div>
   <div class="footer-bottom">
-    <p>© {{ currentYear }} साई ऑटो कन्सल्टंट. सर्व हक्क राखीव.</p>
+    <p>© {{ currentYear }} {{ t.footer.rights }}</p>
   </div>
 </footer>
 
@@ -343,14 +326,14 @@
   [href]="whatsappUrl"
   target="_blank"
   rel="noopener noreferrer"
-  aria-label="WhatsApp वर संपर्क करा"
-  title="WhatsApp वर चॅट करा">
+  [attr.aria-label]="t.floating.waAria"
+  [attr.title]="t.floating.waTitle">
   <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
     <path d="M16.01 3.2c-7.07 0-12.8 5.73-12.8 12.8 0 2.26.59 4.46 1.71 6.4L3.1 28.8l6.58-1.73a12.75 12.75 0 0 0 6.33 1.68h.01c7.06 0 12.8-5.73 12.8-12.8 0-3.42-1.33-6.64-3.75-9.05A12.72 12.72 0 0 0 16.01 3.2zm0 23.38h-.01a10.6 10.6 0 0 1-5.41-1.48l-.39-.23-3.9 1.02 1.04-3.8-.25-.4a10.57 10.57 0 0 1-1.63-5.69c0-5.85 4.76-10.6 10.61-10.6 2.83 0 5.5 1.1 7.5 3.1a10.54 10.54 0 0 1 3.11 7.5c0 5.85-4.76 10.58-10.67 10.58zm5.82-7.93c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.9-1.78-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.36-.26-.62-.52-.54-.71-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65 0 1.56 1.14 3.07 1.3 3.28.16.21 2.24 3.42 5.42 4.8.76.33 1.35.52 1.81.67.76.24 1.45.21 2 .13.61-.09 1.88-.77 2.15-1.51.26-.74.26-1.38.18-1.51-.07-.13-.29-.21-.61-.37z"/>
   </svg>
 </a>
 
-<button class="scroll-top" [class.visible]="showScrollTop" (click)="scrollToTop()" aria-label="वर जा" title="वर जा">
+<button class="scroll-top" [class.visible]="showScrollTop" (click)="scrollToTop()" [attr.aria-label]="t.floating.topLabel" [attr.title]="t.floating.topLabel">
   <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
     <path d="M12 19V5m0 0-6 6m6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
   </svg>
