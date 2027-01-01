@@ -139,7 +139,7 @@ export interface SiteTranslation {
 
 export const TRANSLATIONS: Record<Lang, SiteTranslation> = {
   mr: {
-    pageTitle: 'साई ऑटो कन्सल्टंट | RTO Agent Services Sangli',
+    pageTitle: 'RTO Agent & Consultant in Sangli | साई ऑटो कन्सल्टंट',
     brand: {
       name: 'साई ऑटो कन्सल्टंट',
       tag: 'RTO',
@@ -159,7 +159,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslation> = {
       badge: '✨ सांगलीतील विश्वासार्ह व शासन मान्यताप्राप्त RTO सेवा केंद्र',
       titleStart: 'तुमची सर्व RTO कामे',
       titleHighlight: 'सोपी, जलद आणि खात्रीशीर',
-      desc: 'ड्रायव्हिंग लायसन्स, वाहन नोंदणी (RC), परमिट, इन्शुरन्स आणि PUC — सर्व कागदपत्रांची काळजी आम्ही आपुलकीने घेतो, जेणेकरून तुमचा प्रत्येक प्रवास निश्चिंत आणि सुखकर होईल.',
+      desc: 'सांगलीत शिकाऊ व जड वाहन परवाना, वाहन नोंदणी (RC), मालकी हस्तांतरण आणि परमिट अर्जासाठी आमचे RTO एजंट मार्गदर्शन करतात. विमा आणि PUC सेवाही उपलब्ध आहेत.',
       pills: ['🤝 आपुलकीचे मार्गदर्शन', '⚡ वेळेत पूर्ण काम', '📍 वखार भाग, सांगली'],
       ctaConsult: 'मोफत सल्ला घ्या',
       ctaCall: 'आत्ता कॉल करा',
@@ -211,7 +211,8 @@ export const TRANSLATIONS: Record<Lang, SiteTranslation> = {
         icon: '🪪',
         image: 'assets/services/dl.jpg',
         items: [
-          'Learner Licence (LLR) नवीन काढणे',
+          'शिकाऊ वाहन परवाना (Learner’s Licence) अर्ज',
+          'जड वाहन चालक परवाना (Heavy Vehicle Licence) अर्जासाठी मार्गदर्शन',
           'Permanent Driving Licence',
           'Driving Licence Renewal',
           'Duplicate Driving Licence',
@@ -427,7 +428,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslation> = {
     }
   },
   en: {
-    pageTitle: 'Sai Auto Consultant | Trusted RTO & PUC Services Sangli',
+    pageTitle: 'RTO Agent & Consultant in Sangli | Sai Auto Consultant',
     brand: {
       name: 'Sai Auto Consultant',
       tag: 'RTO',
@@ -447,7 +448,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslation> = {
       badge: '✨ Trusted & Govt. Approved RTO Service Centre in Sangli',
       titleStart: 'Every RTO Service Made',
       titleHighlight: 'Simple, Fast & Stress-Free',
-      desc: 'Driving Licence, Vehicle Registration (RC), Permits, Insurance, and PUC — we take care of every document with warmth, precision, and care so every journey begins with peace of mind.',
+      desc: 'Our RTO agents in Sangli help you apply for learner’s and heavy vehicle licences, register vehicles, transfer RC ownership and obtain permits. We also offer insurance and PUC services.',
       pills: ['🤝 Warm & Honest Guidance', '⚡ On-Time Delivery', '📍 Vakhar Bhag, Sangli'],
       ctaConsult: 'Get Free Consultation',
       ctaCall: 'Call Now',
@@ -485,8 +486,8 @@ export const TRANSLATIONS: Record<Lang, SiteTranslation> = {
     ],
     servicesSection: {
       badge: 'Our Services',
-      title: 'Complete Vehicle & Licence Care',
-      subtitle: 'Saving your valuable time is our promise — every RTO, permit, insurance, and PUC service under one friendly roof.',
+      title: 'RTO Consultant Services in Sangli',
+      subtitle: 'Choose a service to ask which documents you need and how to prepare your application.',
       countLabel: 'Services',
       askWa: 'Ask on WhatsApp',
       inquire: 'Inquire →'
@@ -499,7 +500,8 @@ export const TRANSLATIONS: Record<Lang, SiteTranslation> = {
         icon: '🪪',
         image: 'assets/services/dl.jpg',
         items: [
-          'New Learner Licence (LLR)',
+          'Learner’s Licence (Learning Licence) Application',
+          'Heavy Vehicle Driving Licence Application Assistance',
           'Permanent Driving Licence',
           'Driving Licence Renewal',
           'Duplicate Driving Licence',

@@ -1,7 +1,7 @@
 import { DOCUMENT, CommonModule } from '@angular/common';
 import { Component, HostListener, Inject, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Title } from '@angular/platform-browser';
+import { Meta, Title } from '@angular/platform-browser';
 import { Lang, ServiceCategoryContent, SiteTranslation, TRANSLATIONS } from '../i18n/translations';
 
 const LANG_STORAGE_KEY = 'sai_auto_lang';
@@ -26,6 +26,7 @@ export class HomeComponent implements OnInit {
   readonly currentYear = new Date().getFullYear();
 
   constructor(
+    private readonly meta: Meta,
     private readonly titleService: Title,
     @Inject(DOCUMENT) private readonly document: Document
   ) {}
@@ -64,6 +65,7 @@ export class HomeComponent implements OnInit {
   private applyLanguageMetadata(): void {
     this.document.documentElement.lang = this.lang;
     this.titleService.setTitle(this.t.pageTitle);
+    this.meta.updateTag({ name: 'description', content: this.t.hero.desc });
   }
 
   toggleMenu(): void { this.menuOpen = !this.menuOpen; }
